@@ -1,11 +1,10 @@
-// Validates the commit message (Rule 08). The names of the staged files arrive
-// separated by NUL: git diff --cached --name-only -z | node commit-msg.mjs <file>
+// Validates the commit message (Rule 08). The standard input has the message and
+// the names of the staged files, separated by NUL, as in .husky/commit-msg.
 import { readFileSync } from "node:fs";
 
 import { checkMessage } from "./message.mjs";
 
-const message = readFileSync(process.argv[2], "utf8");
-const staged = readFileSync(0, "utf8").split("\0");
+const [message, ...staged] = readFileSync(0, "utf8").split("\0");
 const errors = checkMessage(message, staged);
 
 errors.forEach(error => console.error(`ERROR commit: ${error}`));

@@ -33,4 +33,6 @@
 - [x] T015 Rules 01, 02, 03, 05 to 11, README, architecture, and memory
 - [x] T016 Audit in solo mode, recorded in [audit.md](./audit.md)
 - [x] T017 Corrections of the audit
-- [ ] T018 Import the project in SonarQube Cloud, when the repository is on GitHub
+- [x] T018 Import the project in SonarQube Cloud
+- [x] T019 Corrections of the first analysis of SonarQube Cloud
+- [ ] T020 Create the `SONAR_TOKEN` secret, and confirm the analysis made by CI

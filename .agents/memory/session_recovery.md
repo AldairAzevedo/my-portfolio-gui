@@ -37,7 +37,7 @@
 1. Define the content of the first version, such as experience and projects.
 2. Review the es-ES translation with someone fluent.
 3. Measure the Web Vitals on a public address.
-4. Import the repository in SonarQube Cloud and create the `SONAR_TOKEN` secret. CI skips the analysis without it.
+4. Turn off the automatic analysis in SonarQube Cloud and create the `SONAR_TOKEN` secret. CI skips the analysis without it.
 
 ## Checks
 

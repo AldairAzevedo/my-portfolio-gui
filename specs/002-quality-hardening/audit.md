@@ -26,9 +26,19 @@ Audit in solo mode: Claude implemented and audited, so it was not independent. E
 | FR-008         | The commands call `.specify/scripts/bash/`, and `yarn governance` confirms the hashes         |
 | SC-002         | 22 planted defects, including those of the first audit, and all of them break a test          |
 
+## First analysis of SonarQube Cloud
+
+It found 122 problems that SonarQube Community did not: the free local version has no rules for GitHub Actions, for shell scripts, or for data that crosses the code.
+
+| Problem                                                              | Decision                                                                                                                                                        |
+| :------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml` used an action by its tag, which can be moved to other code | Corrected: the 3 actions are fixed by the hash of the commit                                                                                                    |
+| `commit-msg.mjs` opened the file named in the command line           | Corrected: the message arrives by the standard input, and the script opens no file. No attack was possible, because Git gives the name                          |
+| 120 uses of `[` instead of `[[` in `.specify/scripts/bash/`          | Not a defect, and not our code: Spec-Kit brings these files, protected by hash. They are outside of `sonar.sources`, which the automatic analysis does not read |
+
 ## Not verified
 
-- CI, which only runs on GitHub
+- The corrections above in SonarQube Cloud, which analyzes only what is on GitHub
 - Web Vitals on a public address
 - The es-ES translation, by someone fluent
 - The real API, which does not exist yet

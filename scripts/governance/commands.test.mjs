@@ -3,13 +3,10 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { checkProject } from "./project.mjs";
 
-const files = vi.hoisted(() => ({ message: "", staged: "" }));
+const input = vi.hoisted(() => ({ text: "" }));
 
 vi.mock("./project.mjs", () => ({ checkProject: vi.fn() }));
-vi.mock("node:fs", () => ({
-  // 0 is the standard input, which has the staged files.
-  readFileSync: path => (path === 0 ? files.staged : files.message),
-}));
+vi.mock("node:fs", () => ({ readFileSync: () => input.text }));
 
 const { argv } = process;
 
@@ -56,18 +53,15 @@ it("check fails when there is a problem", async () => {
 });
 
 it("commit-msg accepts a valid message", async () => {
-  Object.assign(files, { message: "feat: add a page", staged: "src/a.ts\0" });
+  input.text = "feat: add a page\0src/a.ts\0";
 
-  await expect(run("commit-msg", "message")).resolves.toBe(0);
+  await expect(run("commit-msg")).resolves.toBe(0);
 });
 
 it("commit-msg refuses a governance change without the tag", async () => {
-  Object.assign(files, {
-    message: "docs: a rule",
-    staged: "a.ts\0AGENTS.md\0",
-  });
+  input.text = "docs: a rule\0a.ts\0AGENTS.md\0";
 
-  await expect(run("commit-msg", "message")).resolves.toBe(1);
+  await expect(run("commit-msg")).resolves.toBe(1);
 
   expect(console.error).toHaveBeenCalledWith(
     expect.stringContaining("#EVOLUTION")
