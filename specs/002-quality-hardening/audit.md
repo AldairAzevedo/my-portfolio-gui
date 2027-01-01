@@ -36,9 +36,18 @@ It found 122 problems that SonarQube Community did not: the free local version h
 | `commit-msg.mjs` opened the file named in the command line           | Corrected: the message arrives by the standard input, and the script opens no file. No attack was possible, because Git gives the name                          |
 | 120 uses of `[` instead of `[[` in `.specify/scripts/bash/`          | Not a defect, and not our code: Spec-Kit brings these files, protected by hash. They are outside of `sonar.sources`, which the automatic analysis does not read |
 
+## First analysis made by CI
+
+The problems above are gone. With the workflow in the analysis, 5 new ones appeared, all for rule S6505: a package can run its own scripts during the installation.
+
+| Problem                                                                     | Decision                                                                                                           |
+| :-------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `npm` installed Corepack with scripts allowed, in `Dockerfile` and `ci.yml` | Corrected with `--ignore-scripts`, also in the Dev Container                                                       |
+| 3 Yarn commands, one of which installs only the browser of the tests        | No risk: Yarn 4.19 already blocks the scripts. `.yarnrc.yml` now says it, and does not depend on the default value |
+
 ## Not verified
 
-- The corrections above in SonarQube Cloud, which analyzes only what is on GitHub
+- The corrections for S6505 in SonarQube Cloud, which analyzes only what is on GitHub
 - Web Vitals on a public address
 - The es-ES translation, by someone fluent
 - The real API, which does not exist yet

@@ -37,11 +37,10 @@
 1. Define the content of the first version, such as experience and projects.
 2. Review the es-ES translation with someone fluent.
 3. Measure the Web Vitals on a public address.
-4. Turn off the automatic analysis in SonarQube Cloud and create the `SONAR_TOKEN` secret. CI skips the analysis without it.
 
 ## Checks
 
-On 2027-01-01, on Linux and Node.js 26, `yarn verify` passed with 176 unit tests and 100% coverage, and `yarn test:e2e` with 16, in Google Chrome. SonarQube Community reported no problem, and the Docker image was built and opened. CI passed on GitHub with the first commit. The HTTP gateway was tested only with simulated answers, because the API does not exist.
+On 2027-01-01, on Linux and Node.js 26, `yarn verify` passed with 176 unit tests and 100% coverage, and `yarn test:e2e` with 16, in Google Chrome. SonarQube Community reported no problem, and the Docker image was built and opened. CI passed on GitHub, with SonarQube Cloud: quality gate passed and 100% coverage. The HTTP gateway was tested only with simulated answers, because the API does not exist.
 
 ## Features
 

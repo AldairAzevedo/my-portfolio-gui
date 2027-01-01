@@ -33,7 +33,7 @@
   // A folder shared by Windows has another owner, and Git refuses it. The
   // system level leaves ~/.gitconfig free for the identity of the developer.
   // Corepack, which installs the Yarn of package.json, is not in the image.
-  "onCreateCommand": "sudo chown node:node node_modules .next && sudo npm install --global --prefix /usr/local corepack@0.37.0 && sudo git config --system --add safe.directory /workspaces/my-portfolio-gui",
+  "onCreateCommand": "sudo chown node:node node_modules .next && sudo npm install --global --ignore-scripts --prefix /usr/local corepack@0.37.0 && sudo git config --system --add safe.directory /workspaces/my-portfolio-gui",
   "updateContentCommand": "yarn install --immutable",
 
   "forwardPorts": [3333],

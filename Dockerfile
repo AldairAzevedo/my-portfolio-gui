@@ -3,7 +3,7 @@
 FROM node:26-slim AS builder
 WORKDIR /app
 # Node.js no longer brings Corepack, which installs the Yarn of package.json.
-RUN npm install --global corepack@0.37.0
+RUN npm install --global --ignore-scripts corepack@0.37.0
 COPY package.json yarn.lock .yarnrc.yml ./
 RUN yarn install --immutable
 COPY . .

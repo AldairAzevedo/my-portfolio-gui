@@ -35,4 +35,5 @@
 - [x] T017 Corrections of the audit
 - [x] T018 Import the project in SonarQube Cloud
 - [x] T019 Corrections of the first analysis of SonarQube Cloud
-- [ ] T020 Create the `SONAR_TOKEN` secret, and confirm the analysis made by CI
+- [x] T020 Create the `SONAR_TOKEN` secret, and confirm the analysis made by CI
+- [x] T021 Installation without the scripts of the packages
