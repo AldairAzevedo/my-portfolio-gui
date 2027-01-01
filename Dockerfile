@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-slim AS builder
+FROM node:26-slim AS builder
 WORKDIR /app
-# Yarn comes from `packageManager`, in package.json.
-RUN corepack enable
+# Node.js no longer brings Corepack, which installs the Yarn of package.json.
+RUN npm install --global corepack@0.37.0
 COPY package.json yarn.lock .yarnrc.yml ./
 RUN yarn install --immutable
 COPY . .
@@ -12,7 +12,7 @@ ARG SITE_URL
 ENV NODE_ENV=production STANDALONE=true SITE_URL=$SITE_URL
 RUN yarn build
 
-FROM node:24-slim AS runner
+FROM node:26-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3333
 COPY --from=builder /app/public ./public

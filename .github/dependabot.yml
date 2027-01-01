@@ -15,6 +15,9 @@ updates:
       # typescript-eslint and eslint-config-next do not support it yet.
       - dependency-name: typescript
         versions: [">=6.1"]
+      # The major version of Node.js changes in all places at once (feature 003).
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -23,3 +26,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]

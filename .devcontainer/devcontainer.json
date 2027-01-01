@@ -3,7 +3,7 @@
   "name": "my-portfolio-gui",
   // The digest fixes the exact image. To update, change the version and the
   // digest together.
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:5.2.7-24-trixie@sha256:d757292f5050d7b10bae4e0df80da615db98a68b6fdc412558caf24087452fd6",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:5.2.7-26-trixie@sha256:fa6520fb01b8971e78312715c39672e7299f6abdb040e4b444b42ea0b7cd44d9",
   "init": true,
   "remoteUser": "node",
 
@@ -32,7 +32,8 @@
 
   // A folder shared by Windows has another owner, and Git refuses it. The
   // system level leaves ~/.gitconfig free for the identity of the developer.
-  "onCreateCommand": "sudo chown node:node node_modules .next && sudo corepack enable && sudo git config --system --add safe.directory /workspaces/my-portfolio-gui",
+  // Corepack, which installs the Yarn of package.json, is not in the image.
+  "onCreateCommand": "sudo chown node:node node_modules .next && sudo npm install --global --prefix /usr/local corepack@0.37.0 && sudo git config --system --add safe.directory /workspaces/my-portfolio-gui",
   "updateContentCommand": "yarn install --immutable",
 
   "forwardPorts": [3333],

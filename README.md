@@ -51,10 +51,10 @@ Run every command of this page, and the Git commits, in that terminal: the commi
 <details>
 <summary>Without a container</summary>
 
-Install Node.js 24 and [Corepack](https://yarnpkg.com/corepack), which installs the right version of Yarn.
+Install Node.js 26 and [Corepack](https://yarnpkg.com/corepack), which installs the right version of Yarn.
 
 ```sh
-corepack enable
+npm install --global corepack
 yarn install
 yarn dev
 ```
