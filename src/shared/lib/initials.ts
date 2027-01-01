@@ -1,9 +1,8 @@
 /** First letter of the first and the last name. */
 export const getInitials = (name: string) => {
-  const words = name.trim().split(/\s+/);
-  const selected = words.length > 1 ? [words.at(0), words.at(-1)] : words;
-  return selected
-    .map(word => Array.from(word ?? "").at(0) ?? "")
+  const letters = name.match(/(?<!\S)\S/gu) ?? [];
+  return letters
+    .filter((_, index) => index === 0 || index === letters.length - 1)
     .join("")
     .toLocaleUpperCase();
 };

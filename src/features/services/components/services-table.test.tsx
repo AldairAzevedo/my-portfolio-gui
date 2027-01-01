@@ -64,6 +64,21 @@ describe("ServicesTable", () => {
     expect(await screen.findByText("1 row exported")).toBeVisible();
   });
 
+  it("closes the export menu without creating a file", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<ServicesTable services={services} />);
+    await user.click(
+      await screen.findByRole("button", { name: "Export to Excel" })
+    );
+
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => {
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
+    expect(downloadMock).not.toHaveBeenCalled();
+  });
+
   it("reports when the file is not created", async () => {
     downloadMock.mockRejectedValueOnce(new Error("disk full"));
     renderWithProviders(<ServicesTable services={services} />);

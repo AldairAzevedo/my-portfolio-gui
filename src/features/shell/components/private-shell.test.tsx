@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 
@@ -39,6 +39,12 @@ it("identifies the sample account and opens the menu on small screens", async ()
 
   await userEvent.click(screen.getByLabelText("Open menu"));
 
-  const menus = screen.getAllByRole("navigation", { hidden: true });
-  expect(menus).toHaveLength(2);
+  expect(screen.getAllByRole("navigation", { hidden: true })).toHaveLength(2);
+
+  const drawer = screen.getByRole("presentation", { hidden: true });
+  fireEvent.keyDown(drawer, { key: "Escape" });
+
+  await waitFor(() => {
+    expect(screen.getAllByRole("navigation", { hidden: true })).toHaveLength(1);
+  });
 });

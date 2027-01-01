@@ -108,7 +108,7 @@ Dependencies go in one direction, `app → features → shared`, and ESLint refu
 | `yarn dev`      | Development server                                                                                        |
 | `yarn build`    | Production build                                                                                          |
 | `yarn start`    | Production server, after the build. Needs `API_URL` or `SAMPLE_ACCOUNT`                                   |
-| `yarn verify`   | Governance, types, lint, formatting, unused code, unit tests with coverage, and build                     |
+| `yarn verify`   | Governance, types, lint, formatting, unused code, unit tests with 100% coverage, and build                |
 | `yarn test`     | Unit tests, rerun at every change                                                                         |
 | `yarn test:e2e` | End-to-end tests. Needs the build and, once per container, `yarn playwright install --with-deps chromium` |
 | `yarn format`   | Formats the files                                                                                         |

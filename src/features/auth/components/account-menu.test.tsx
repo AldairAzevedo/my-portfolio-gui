@@ -28,3 +28,18 @@ it("signs out and goes back to the sign-in page", async () => {
     expect(replace).toHaveBeenCalledWith("/sign-in");
   });
 });
+
+it("closes the menu and keeps the session", async () => {
+  const user = userEvent.setup();
+  renderWithProviders(<AccountMenu name="Alex Rivera" />);
+  await user.click(
+    screen.getByRole("button", { name: "Account of Alex Rivera" })
+  );
+
+  await user.keyboard("{Escape}");
+
+  await waitFor(() => {
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+  expect(signOut).not.toHaveBeenCalled();
+});

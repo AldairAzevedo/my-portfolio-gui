@@ -33,8 +33,8 @@ without explicit approval. Checks that could not run MUST be reported as not run
 ### IV. Mandatory Tests
 
 New or changed rules, gateways, and interactions MUST have tests, even when a Spec-Kit template calls
-tests optional. Bug fixes MUST start with a failing test. Coverage MUST stay at 80% or more, and the
-threshold MUST only go up. Main flows and the accessibility of every route MUST have end-to-end tests.
+tests optional. Bug fixes MUST start with a failing test. Coverage of the
+application and of the scripts MUST be 100%, without excluding code to reach it. Main flows and the accessibility of every route MUST have end-to-end tests.
 
 **Rationale**: tests are what makes it safe to update libraries and change the structure.
 
@@ -116,4 +116,4 @@ This constitution prevails over rules, plans, and informal practices. The detail
 - **Compliance**: every `plan.md` MUST fill in the Constitution Check, and every audit MUST verify it.
   Exceptions MUST be justified in the Complexity Tracking section.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 1.2.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01

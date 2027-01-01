@@ -160,6 +160,25 @@ describe("every request", () => {
     expect(logError).not.toHaveBeenCalled();
   });
 
+  it.each([
+    [new TypeError("fetch failed"), "TypeError"],
+    ["offline", "unknown"],
+  ])(
+    "records the reason when there is no answer: %s",
+    async (error, reason) => {
+      fetchMock.mockRejectedValue(error);
+
+      await expect(gateway.getProfile("abc")).resolves.toEqual(
+        failure("serviceUnavailable")
+      );
+
+      expect(logError).toHaveBeenCalledWith("api_request_failed", {
+        path: "profile",
+        reason,
+      });
+    }
+  );
+
   it("records a failure of the API without the session", async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 503 }));
 

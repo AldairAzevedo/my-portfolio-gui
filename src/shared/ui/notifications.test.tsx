@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 
@@ -19,6 +19,31 @@ const Example = () => {
     </button>
   );
 };
+
+it("shows the same message again after it is closed", async () => {
+  const user = userEvent.setup();
+  renderWithProviders(<Example />);
+  const close = { name: "Close notification" };
+
+  await user.click(screen.getByRole("button", { name: "Save" }));
+  await user.click(await screen.findByRole("button", close));
+  await user.click(screen.getByRole("button", { name: "Save" }));
+
+  expect(await screen.findByRole("button", close)).toBeVisible();
+});
+
+it("closes with the keyboard", async () => {
+  const user = userEvent.setup();
+  renderWithProviders(<Example />);
+  await user.click(screen.getByRole("button", { name: "Save" }));
+  const message = await screen.findByText("Not saved");
+
+  await user.keyboard("{Escape}");
+
+  await waitFor(() => {
+    expect(message).not.toBeInTheDocument();
+  });
+});
 
 it("stays open when the person clicks elsewhere", async () => {
   const user = userEvent.setup();

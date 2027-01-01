@@ -11,27 +11,34 @@ export default defineConfig({
       "server-only": fileURLToPath(
         new URL("./src/test/server-only.ts", import.meta.url)
       ),
+      // The server version of next-intl, with the configuration of the project.
+      "next-intl/server": fileURLToPath(
+        new URL(
+          "./node_modules/next-intl/dist/esm/production/server.react-server.js",
+          import.meta.url
+        )
+      ),
+      "next-intl/config": fileURLToPath(
+        new URL("./src/test/request-config.ts", import.meta.url)
+      ),
+      "next/root-params": fileURLToPath(
+        new URL("./src/test/root-params.ts", import.meta.url)
+      ),
     },
   },
   test: {
     environment: "jsdom",
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.mjs"],
     setupFiles: ["./src/test/setup.ts"],
     clearMocks: true,
     unstubEnvs: true,
     server: { deps: { inline: ["next-intl"] } },
     coverage: {
-      include: ["src/**/*.{ts,tsx}"],
-      // Routes, the startup check, and the theme are covered by the end-to-end tests.
-      exclude: [
-        "src/app/**",
-        "src/instrumentation.ts",
-        "src/shared/theme/**",
-        "src/test/**",
-        "**/*.d.ts",
-      ],
+      include: ["src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
+      // Nothing of the application is excluded (Rule 05).
+      exclude: ["src/test/**", "**/*.d.ts"],
       reporter: ["text", "lcov"],
-      thresholds: { lines: 80, functions: 80, statements: 80, branches: 80 },
+      thresholds: { 100: true },
     },
   },
 });
