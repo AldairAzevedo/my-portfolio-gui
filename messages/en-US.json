@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "landing": {
+      "title": "A portfolio made of independent applications",
+      "description": "Software engineering and architecture by Aldair Azevedo, shown in a portfolio where each part is an application of its own."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "description": "Access to the internal area of my-portfolio."
+    }
+  },
+  "navigation": {
+    "label": "Main menu",
+    "open": "Open menu",
+    "home": "Home",
+    "services": "Applications",
+    "signIn": "Sign in",
+    "sample": "Sample account"
+  },
+  "preferences": {
+    "language": "Change language",
+    "theme": "Change theme",
+    "modes": {
+      "system": "Same as device",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "footer": {
+    "author": "Made by {owner}",
+    "version": "Version {version}"
+  },
+  "landing": {
+    "title": "A portfolio made of independent applications",
+    "lead": "my-portfolio shows the work of {owner} in software engineering and architecture. Each part is an application of its own, with the technology chosen for the role it plays.",
+    "explore": "Explore the internal area",
+    "github": "View GitHub profile",
+    "applications": "Applications of the project",
+    "practices": {
+      "title": "What this interface already does",
+      "server": {
+        "title": "Arrives ready",
+        "text": "The server sends the page with its content. The browser receives JavaScript only for the parts you interact with."
+      },
+      "security": {
+        "title": "Keeps the session out of reach",
+        "text": "The session lives in a cookie that scripts cannot read, and only the server talks to the API."
+      },
+      "languages": {
+        "title": "Speaks three languages",
+        "text": "Portuguese, English, and Spanish, each with its own address."
+      },
+      "checks": {
+        "title": "Is checked at every change",
+        "text": "Types, tests, accessibility, and build have to pass before a new version."
+      }
+    }
+  },
+  "signIn": {
+    "title": "Sign in",
+    "description": "Use your my-portfolio account to open the internal area.",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submit": "Sign in",
+    "sampleNotice": "The API is not available yet. Use the sample account to look around.",
+    "sampleAction": "Use sample account",
+    "sessionExpired": "Your session ended. Sign in again to continue.",
+    "validation": {
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Enter a complete email, such as name@example.com",
+      "passwordRequired": "Enter your password"
+    },
+    "errors": {
+      "invalidCredentials": "Email or password is incorrect. Check both and try again.",
+      "inactiveAccount": "This account is not active yet. Activate it before signing in.",
+      "serviceUnavailable": "The service did not respond. Wait a moment and try again.",
+      "unexpected": "Sign-in was not completed. Try again in a few minutes."
+    }
+  },
+  "account": {
+    "open": "Account of {name}",
+    "signOut": "Sign out"
+  },
+  "home": {
+    "metaTitle": "Home",
+    "greeting": "Hello, {name}",
+    "description": "Follow the applications that make up my-portfolio."
+  },
+  "services": {
+    "title": "Applications",
+    "description": "Each line is an application with its own repository. Details appear as they are decided.",
+    "undefined": "To be defined",
+    "columns": {
+      "role": "Role",
+      "name": "Repository",
+      "technology": "Technology",
+      "status": "Status"
+    },
+    "status": {
+      "inDevelopment": "In development",
+      "planned": "Planned"
+    },
+    "statusInline": {
+      "inDevelopment": "in development",
+      "planned": "planned"
+    },
+    "roles": {
+      "gui": "Web interface",
+      "api": "API",
+      "staticServer": "Static server",
+      "websocket": "WebSocket",
+      "webhook": "Webhook",
+      "integration": "Integration server",
+      "ai": "Artificial intelligence"
+    },
+    "progress": {
+      "title": "Project progress",
+      "summary": "{inDevelopment, plural, one {# application} other {# applications}} in development and {planned} planned.",
+      "action": "View applications"
+    }
+  },
+  "table": {
+    "export": "Export to Excel",
+    "scopes": {
+      "all": "All filtered rows",
+      "page": "This page",
+      "selected": "Selected rows"
+    },
+    "exported": "{count, plural, one {# row exported} other {# rows exported}}",
+    "exportFailed": "The file was not created. Try exporting again."
+  },
+  "notifications": {
+    "close": "Close notification"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "description": "The address may have changed or been typed incorrectly.",
+    "action": "Go to the home page"
+  },
+  "error": {
+    "title": "This page could not be loaded",
+    "description": "Something failed on our side. Try again, and if it continues, come back in a few minutes.",
+    "retry": "Try again",
+    "home": "Go to the home page"
+  }
+}

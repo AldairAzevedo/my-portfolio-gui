@@ -1,0 +1,2 @@
+# Keeps LF on every system: the Spec-Kit hashes depend on it.
+* text=auto eol=lf

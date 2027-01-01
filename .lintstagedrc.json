@@ -1,0 +1,9 @@
+{
+  "*": "node scripts/governance/check.mjs",
+  "*.{ts,tsx}": [
+    "eslint --fix --max-warnings 0",
+    "prettier --write",
+    "vitest related --run --passWithNoTests"
+  ],
+  "*.{json,md,css,mjs,yml}": "prettier --write"
+}

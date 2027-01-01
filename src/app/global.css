@@ -1,0 +1,4 @@
+:root {
+  /* Horizontal space of every page, from phones to wide screens. */
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+}

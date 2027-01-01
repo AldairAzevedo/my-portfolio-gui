@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      framework:
+        patterns: [next, eslint-config-next, react, react-dom, "@types/react*"]
+      mui:
+        patterns: ["@mui/*", "@emotion/*"]
+      minor:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint and eslint-config-next do not support it yet.
+      - dependency-name: typescript
+        versions: [">=6.1"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly

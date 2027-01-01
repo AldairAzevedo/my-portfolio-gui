@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "landing": {
+      "title": "Um portfólio feito de aplicações independentes",
+      "description": "Engenharia e arquitetura de software por Aldair Azevedo, em um portfólio no qual cada parte é uma aplicação própria."
+    },
+    "signIn": {
+      "title": "Entrar",
+      "description": "Acesso à área interna do my-portfolio."
+    }
+  },
+  "navigation": {
+    "label": "Menu principal",
+    "open": "Abrir menu",
+    "home": "Início",
+    "services": "Aplicações",
+    "signIn": "Entrar",
+    "sample": "Conta de exemplo"
+  },
+  "preferences": {
+    "language": "Mudar idioma",
+    "theme": "Mudar tema",
+    "modes": {
+      "system": "Igual ao dispositivo",
+      "light": "Claro",
+      "dark": "Escuro"
+    }
+  },
+  "footer": {
+    "author": "Feito por {owner}",
+    "version": "Versão {version}"
+  },
+  "landing": {
+    "title": "Um portfólio feito de aplicações independentes",
+    "lead": "O my-portfolio mostra o trabalho de {owner} em engenharia e arquitetura de software. Cada parte é uma aplicação própria, com a tecnologia escolhida para o papel que cumpre.",
+    "explore": "Explorar a área interna",
+    "github": "Ver perfil no GitHub",
+    "applications": "Aplicações do projeto",
+    "practices": {
+      "title": "O que esta interface já faz",
+      "server": {
+        "title": "Chega pronta",
+        "text": "O servidor envia a página com o conteúdo. O navegador recebe JavaScript só para as partes em que você interage."
+      },
+      "security": {
+        "title": "Protege a sessão",
+        "text": "A sessão fica em um cookie que scripts não conseguem ler, e só o servidor conversa com a API."
+      },
+      "languages": {
+        "title": "Fala três idiomas",
+        "text": "Português, inglês e espanhol, cada um com seu próprio endereço."
+      },
+      "checks": {
+        "title": "É verificada a cada mudança",
+        "text": "Tipos, testes, acessibilidade e build precisam passar antes de uma nova versão."
+      }
+    }
+  },
+  "signIn": {
+    "title": "Entrar",
+    "description": "Use sua conta do my-portfolio para abrir a área interna.",
+    "email": "E-mail",
+    "password": "Senha",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "submit": "Entrar",
+    "sampleNotice": "A API ainda não está disponível. Use a conta de exemplo para conhecer a área interna.",
+    "sampleAction": "Usar conta de exemplo",
+    "sessionExpired": "Sua sessão terminou. Entre novamente para continuar.",
+    "validation": {
+      "emailRequired": "Digite seu e-mail",
+      "emailInvalid": "Digite um e-mail completo, como nome@example.com",
+      "passwordRequired": "Digite sua senha"
+    },
+    "errors": {
+      "invalidCredentials": "E-mail ou senha incorretos. Confira os dois e tente novamente.",
+      "inactiveAccount": "Esta conta ainda não está ativa. Ative-a antes de entrar.",
+      "serviceUnavailable": "O serviço não respondeu. Aguarde um momento e tente novamente.",
+      "unexpected": "Não foi possível concluir a entrada. Tente novamente em alguns minutos."
+    }
+  },
+  "account": {
+    "open": "Conta de {name}",
+    "signOut": "Sair"
+  },
+  "home": {
+    "metaTitle": "Início",
+    "greeting": "Olá, {name}",
+    "description": "Acompanhe as aplicações que formam o my-portfolio."
+  },
+  "services": {
+    "title": "Aplicações",
+    "description": "Cada linha é uma aplicação com repositório próprio. Os detalhes aparecem conforme são decididos.",
+    "undefined": "A definir",
+    "columns": {
+      "role": "Papel",
+      "name": "Repositório",
+      "technology": "Tecnologia",
+      "status": "Situação"
+    },
+    "status": {
+      "inDevelopment": "Em desenvolvimento",
+      "planned": "Planejada"
+    },
+    "statusInline": {
+      "inDevelopment": "em desenvolvimento",
+      "planned": "planejada"
+    },
+    "roles": {
+      "gui": "Interface web",
+      "api": "API",
+      "staticServer": "Servidor estático",
+      "websocket": "WebSocket",
+      "webhook": "Webhook",
+      "integration": "Servidor de integração",
+      "ai": "Inteligência artificial"
+    },
+    "progress": {
+      "title": "Andamento do projeto",
+      "summary": "{inDevelopment, plural, one {# aplicação} other {# aplicações}} em desenvolvimento e {planned} {planned, plural, one {planejada} other {planejadas}}.",
+      "action": "Ver aplicações"
+    }
+  },
+  "table": {
+    "export": "Exportar para Excel",
+    "scopes": {
+      "all": "Todas as linhas filtradas",
+      "page": "Esta página",
+      "selected": "Linhas selecionadas"
+    },
+    "exported": "{count, plural, one {# linha exportada} other {# linhas exportadas}}",
+    "exportFailed": "O arquivo não foi criado. Tente exportar novamente."
+  },
+  "notifications": {
+    "close": "Fechar notificação"
+  },
+  "notFound": {
+    "title": "Esta página não existe",
+    "description": "O endereço pode ter mudado ou ter sido digitado incorretamente.",
+    "action": "Ir para a página inicial"
+  },
+  "error": {
+    "title": "Não foi possível carregar esta página",
+    "description": "Algo falhou do nosso lado. Tente novamente e, se continuar, volte em alguns minutos.",
+    "retry": "Tentar novamente",
+    "home": "Ir para a página inicial"
+  }
+}

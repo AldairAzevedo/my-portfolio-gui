@@ -1,0 +1,17 @@
+.agents
+.claude
+.env
+.env.*
+.gemini
+.git
+.next
+.specify
+.yarn
+coverage
+docs
+e2e
+node_modules
+playwright-report
+specs
+sonar-project.properties
+test-results

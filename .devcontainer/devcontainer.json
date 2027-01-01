@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "my-portfolio-gui",
+  // The digest fixes the exact image. To update, change the version and the
+  // digest together.
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:5.2.7-24-trixie@sha256:d757292f5050d7b10bae4e0df80da615db98a68b6fdc412558caf24087452fd6",
+  "init": true,
+  "remoteUser": "node",
+
+  // Names and paths are fixed, so they are the same for everyone, whatever the
+  // folder of the clone is called.
+  "workspaceFolder": "/workspaces/my-portfolio-gui",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/my-portfolio-gui,type=bind",
+  "runArgs": ["--name", "my-portfolio-gui"],
+
+  // The first one keeps the home folder, with the editor and the caches, when
+  // the container is rebuilt. The others have many small files, which are slow
+  // in a folder shared with Windows.
+  "mounts": [
+    "source=vscode-state-my-portfolio-gui,target=/home/node,type=volume",
+    "source=my-portfolio-gui-node_modules,target=/workspaces/my-portfolio-gui/node_modules,type=volume",
+    "source=my-portfolio-gui-next,target=/workspaces/my-portfolio-gui/.next,type=volume"
+  ],
+
+  "containerEnv": {
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    // Changes made on Windows do not send events to the container.
+    "WATCH_POLL_INTERVAL_MS": "1000",
+    "CHOKIDAR_USEPOLLING": "true"
+  },
+
+  // A folder shared by Windows has another owner, and Git refuses it. The
+  // system level leaves ~/.gitconfig free for the identity of the developer.
+  "onCreateCommand": "sudo chown node:node node_modules .next && sudo corepack enable && sudo git config --system --add safe.directory /workspaces/my-portfolio-gui",
+  "updateContentCommand": "yarn install --immutable",
+
+  "forwardPorts": [3333],
+  "portsAttributes": {
+    "3333": {
+      "label": "my-portfolio-gui",
+      "onAutoForward": "openBrowserOnce",
+      "requireLocalPort": true
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "lokalise.i18n-ally",
+        "ms-playwright.playwright",
+        "sonarsource.sonarlint-vscode",
+        "vitest.explorer"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.yarn/*
+
+# build and tests
+.next/
+coverage/
+next-env.d.ts
+playwright-report/
+test-results/
+.scannerwork/
+*.tsbuildinfo
+
+# environment and keys
+.env
+.env.*
+!.env.example
+*.pem
+
+# system and logs
+.DS_Store
+*.log
+
+# local settings of AI tools
+.agents/private/
+.claude/settings.local.json
+CLAUDE.local.md
